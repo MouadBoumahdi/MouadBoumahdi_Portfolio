@@ -367,7 +367,7 @@ function tick(t){if(mark||t<hold){prev=t;requestAnimationFrame(tick);return}cons
   d=Math.min(most,d+v*dt);paint();requestAnimationFrame(tick)}
 let hold=0;
 function wake(){text();if(!still){most=Math.max(most,target(scrollY));if(most-d<.5&&!awake){restSoon(220);return}}if(!awake&&!still){awake=true;prev=performance.now();requestAnimationFrame(tick)}}
-function layout(){const doneG=gi,at0=d<=0;build();idx=0;gi=0;
+function layout(){const doneG=gi,at0=d<=0;build();mark=null;mine.length=0;wipe.hidden=true;page.classList.remove('drawing');idx=0;gi=0;
   if(still){d=total;most=total;paint();pen.style.display='none';marks.forEach(m=>m.el.classList.add('on'));return}
   d=at0||!doneG?0:groups[Math.min(doneG,groups.length)-1].end;most=d;paint();wake()}
 let W0=0,H0=0,timer;
